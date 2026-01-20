@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Collection | Best Condition Second Hand Phones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Modal strict control - Fixed visibility issue */
+        .modal-overlay { 
+            background: rgba(0,0,0,0.7); 
+            display: none; 
+            backdrop-filter: blur(8px); 
+            z-index: 1000;
+        }
+        
+        .view-transition { transition: opacity 0.3s ease-in-out; }
+        .owner-only { display: none !important; }
+        
+        .image-preview-box { border: 2px dashed #cbd5e1; transition: all 0.3s ease; }
+        .image-preview-box:hover { border-color: #3b82f6; background-color: #eff6ff; }
+        
+        @keyframes pulse-blue {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        .btn-pulse { animation: pulse-blue 2s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- App View Start -->
+    <div id="main-view" class="view-transition">
+        <div class="bg-blue-600 text-white text-[10px] py-2 text-center font-black uppercase tracking-[0.2em] px-4">
+            ✨ Verified Second Hand Phones • Best Condition • Raghunathganj
+        </div>
+
+        <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
+            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('main-view')">
+                    <div class="bg-blue-600 p-2 rounded-xl shadow-lg shadow-blue-200">
+                        <i data-lucide="smartphone" class="text-white w-5 h-5"></i>
+                    </div>
+                    <h1 class="text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 tracking-tight">Latest Collection</h1>
+                </div>
+
+                <div class="flex items-center gap-2 md:gap-6">
+                    <button id="nav-list-btn" onclick="toggleAdminModal(true)" class="owner-only bg-blue-600 text-white px-5 py-2.5 rounded-full font-black text-[10px] uppercase tracking-widest shadow-lg active:scale-95 transition-transform">
+                        Add Listing
+                    </button>
+                    <button id="auth-btn" onclick="navigateTo('login-view')" class="p-2 text-slate-600 hover:text-blue-600 transition flex items-center gap-2">
+                        <i data-lucide="user-circle" class="w-6 h-6"></i>
+                        <span id="auth-text" class="hidden md:block text-xs font-black uppercase tracking-widest">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="bg-white py-16 md:py-24 text-center px-4 border-b border-slate-50 relative overflow-hidden">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50"></div>
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-6xl font-black tracking-tighter text-slate-900 mb-6 leading-none">
+                    Premium Quality <br><span class="text-blue-600 underline decoration-blue-100 underline-offset-8 text-3xl md:text-5xl">Pre-Owned Inventory.</span>
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto font-medium mb-12 text-sm md:text-base leading-relaxed">
+                    Personal collection strictly verified for performance. Serving the best condition phones in Raghunathganj.
+                </p>
+                
+                <div class="max-w-xl mx-auto relative group">
+                    <i data-lucide="search" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-600"></i>
+                    <input type="text" id="phone-search" onkeyup="renderPhones()" placeholder="Search by model name..." 
+                        class="w-full pl-14 pr-6 py-5 rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-400 outline-none transition-all">
+                </div>
+            </div>
+        </header>
+
+        <!-- Brand Filter Section -->
+        <section class="container mx-auto px-4 py-12">
+            <div class="flex space-x-3 overflow-x-auto hide-scrollbar pb-6" id="brand-filters">
+                <button onclick="setBrand('All')" class="brand-btn active px-7 py-3 rounded-full border bg-blue-600 text-white font-bold whitespace-nowrap shadow-xl transition-all">All</button>
+                <button onclick="setBrand('Apple')" class="brand-btn px-7 py-3 rounded-full border bg-white text-slate-500 font-bold whitespace-nowrap hover:border-blue-300 transition-all">Apple</button>
+                <button onclick="setBrand('Samsung')" class="brand-btn px-7 py-3 rounded-full border bg-white text-slate-500 font-bold whitespace-nowrap hover:border-blue-300 transition-all">Samsung</button>
+                <button onclick="setBrand('Motorola')" class="brand-btn px-7 py-3 rounded-full border bg-white text-slate-500 font-bold whitespace-nowrap hover:border-blue-300 transition-all">Motorola</button>
+                <button onclick="setBrand('Vivo')" class="brand-btn px-7 py-3 rounded-full border bg-white text-slate-500 font-bold whitespace-nowrap hover:border-blue-300 transition-all">Vivo</button>
+                <button onclick="setBrand('Oppo')" class="brand-btn px-7 py-3 rounded-full border bg-white text-slate-500 font-bold whitespace-nowrap hover:border-blue-300 transition-all">Oppo</button>
+                <button onclick="setBrand('Poco')" class="brand-btn px-7 py-3 rounded-full border bg-white text-slate-500 font-bold whitespace-nowrap hover:border-blue-300 transition-all">Poco</button>
+                <button onclick="setBrand('Others')" class="brand-btn px-7 py-3 rounded-full border bg-white text-slate-500 font-bold whitespace-nowrap hover:border-blue-300 transition-all">Others</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-4" id="product-grid"></div>
+        </section>
+    </div>
+
+    <!-- Phone Detail View -->
+    <div id="details-view" class="hidden min-h-screen bg-slate-50 view-transition">
+        <nav class="bg-white sticky top-0 z-50 p-4 border-b border-slate-100 flex items-center justify-between">
+            <button onclick="navigateTo('main-view')" class="bg-slate-50 p-3 rounded-2xl text-slate-600 hover:bg-slate-100 transition"><i data-lucide="arrow-left"></i></button>
+            <h3 class="font-black uppercase tracking-widest text-[10px] text-slate-400">Device Insights</h3>
+            <div class="w-10"></div>
+        </nav>
+
+        <div class="container mx-auto py-12 px-4 max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="space-y-6">
+                    <div id="slider-content" class="bg-white rounded-[3.5rem] p-10 flex items-center justify-center min-h-[450px] shadow-2xl overflow-hidden border border-slate-100"></div>
+                </div>
+
+                <div class="flex flex-col">
+                    <div class="mb-4"><span id="det-brand" class="bg-blue-50 text-blue-600 font-black uppercase text-[10px] tracking-[0.3em] px-5 py-2 rounded-full"></span></div>
+                    <h2 id="det-name" class="text-4xl md:text-6xl font-black text-slate-900 mb-8 tracking-tighter leading-tight"></h2>
+                    
+                    <div class="flex items-center gap-8 mb-12">
+                        <div class="flex flex-col"><span class="text-slate-400 text-[10px] font-black uppercase mb-1 tracking-widest">Market Value</span><span id="det-market" class="text-slate-300 line-through text-2xl font-bold tracking-tight"></span></div>
+                        <div class="flex flex-col"><span class="text-blue-600 text-[10px] font-black uppercase mb-1 tracking-widest">Our Price</span><span id="det-price" class="text-5xl font-black text-blue-600 tracking-tighter italic"></span></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6 mb-12">
+                        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm text-center">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Storage</p>
+                            <p id="det-storage" class="font-black text-slate-800 text-xl"></p>
+                        </div>
+                        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm text-center">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Quality Grade</p>
+                            <p id="det-condition" class="font-black text-emerald-600 text-xl uppercase italic"></p>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Description Section -->
+                    <div class="mb-12 bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                        <h5 class="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-4 h-4"></i> Detailed Overview & Condition
+                        </h5>
+                        <div id="det-desc" class="text-slate-700 font-medium leading-relaxed text-base whitespace-pre-wrap max-h-[300px] overflow-y-auto pr-2 scroll-smooth"></div>
+                    </div>
+
+                    <button id="det-whatsapp-btn" class="w-full bg-slate-900 text-white py-7 rounded-[2.5rem] font-black uppercase tracking-widest shadow-2xl hover:bg-blue-600 transition-all active:scale-95 flex items-center justify-center gap-4 text-sm">
+                        <i data-lucide="message-circle" class="w-6 h-6 text-[#25D366]"></i>
+                        Check Availability
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recommended -->
+            <div class="mt-32">
+                <div class="flex items-center justify-between mb-12">
+                    <h3 id="similar-title" class="text-3xl font-black tracking-tight text-slate-900">Similar Alternatives</h3>
+                    <div class="h-[1px] flex-grow bg-slate-100 ml-8"></div>
+                </div>
+                <div id="similar-grid" class="flex gap-8 overflow-x-auto hide-scrollbar pb-10 px-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Admin View -->
+    <div id="login-view" class="hidden min-h-screen flex items-center justify-center bg-blue-50/30 p-4">
+        <div class="bg-white w-full max-w-md rounded-[3rem] p-12 shadow-2xl flex flex-col items-center animate-in fade-in zoom-in duration-300">
+            <button onclick="navigateTo('main-view')" class="self-start mb-10 text-slate-400 font-bold hover:text-blue-600 transition flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+            </button>
+            <div class="bg-blue-600 w-24 h-24 rounded-[2rem] flex items-center justify-center mb-8 shadow-2xl shadow-blue-200">
+                <i data-lucide="shield-check" class="text-white w-12 h-12"></i>
+            </div>
+            <h3 class="text-3xl font-black mb-1 tracking-tight text-slate-900">Admin Key</h3>
+            <p class="text-slate-400 text-[10px] font-black uppercase tracking-[0.3em] mb-12 text-center">Authorized Personnel Only</p>
+            
+            <form id="owner-login-form" onsubmit="handleOwnerLogin(event)" class="w-full space-y-5">
+                <input type="password" id="owner-pass-input" placeholder="••••••••" class="w-full p-5 bg-slate-50 rounded-[1.5rem] border border-transparent text-center font-black tracking-[1em] focus:ring-4 focus:ring-blue-50 focus:border-blue-400 outline-none transition-all">
+                <button type="submit" class="w-full bg-slate-900 text-white py-6 rounded-[1.5rem] font-black uppercase tracking-widest text-xs shadow-xl active:scale-95 transition-all">Unlock Dashboard</button>
+            </form>
+
+            <div id="logout-section" class="hidden w-full text-center space-y-6">
+                <div class="bg-green-100 text-green-700 p-5 rounded-[1.5rem] font-black text-xs uppercase tracking-widest">Admin Active</div>
+                <button onclick="handleLogout()" class="w-full bg-red-500 text-white py-6 rounded-[1.5rem] font-black uppercase tracking-widest text-xs">End Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Listing Modal -->
+    <div id="admin-modal" class="modal-overlay fixed inset-0 items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-[3.5rem] p-10 shadow-2xl overflow-y-auto max-h-[90vh] animate-in slide-in-from-bottom duration-500 relative border border-slate-100">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-2xl font-black text-slate-900 uppercase tracking-widest text-xs text-blue-600">Update Inventory</h3>
+                <button onclick="toggleAdminModal(false)" class="p-3 bg-slate-50 rounded-full hover:bg-slate-100 transition"><i data-lucide="x"></i></button>
+            </div>
+            <form id="add-phone-form" onsubmit="handleAddNewPhone(event)" class="space-y-8 text-sm font-bold">
+                <div class="image-preview-box rounded-[2.5rem] p-12 text-center cursor-pointer bg-slate-50 group relative" onclick="document.getElementById('new-photo').click()">
+                    <input type="file" id="new-photo" accept="image/*" class="hidden" onchange="previewImage(this)">
+                    <div id="preview-container" class="flex flex-col items-center py-4">
+                        <i data-lucide="camera" class="w-16 h-16 text-blue-200 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <p class="text-slate-400 font-black uppercase text-[10px]">Select Phone Image</p>
+                    </div>
+                    <img id="image-display" src="" class="hidden w-full h-64 object-contain rounded-3xl">
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="text" id="new-name" required placeholder="iPhone 15 Pro Max" class="w-full p-5 bg-slate-50 rounded-3xl border-none outline-none focus:ring-4 focus:ring-blue-50 font-black">
+                    <select id="new-brand" class="w-full p-5 bg-slate-50 rounded-3xl border-none outline-none focus:ring-4 focus:ring-blue-50 font-black">
+                        <option>Apple</option><option>Samsung</option><option>Motorola</option><option>Vivo</option><option>Oppo</option><option>Poco</option><option>Others</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <input type="number" id="new-price" required placeholder="Gallery Price (₹)" class="w-full p-5 bg-slate-50 rounded-3xl border-none outline-none focus:ring-4 focus:ring-blue-50 font-black">
+                    <select id="new-condition" class="w-full p-5 bg-slate-50 rounded-3xl border-none outline-none font-black">
+                        <option>Mint</option><option>Excellent</option><option>Good</option>
+                    </select>
+                    <input type="text" id="new-storage" placeholder="256GB" class="w-full p-5 bg-slate-50 rounded-3xl border-none outline-none font-black">
+                </div>
+
+                <textarea id="new-desc" rows="6" placeholder="Details (Battery health, scratches, bill/box status, warranty)..." class="w-full p-6 bg-slate-50 rounded-[2rem] border-none outline-none focus:ring-4 focus:ring-blue-50 font-medium"></textarea>
+
+                <div class="flex gap-6 pt-4">
+                    <button type="button" onclick="toggleAdminModal(false)" class="flex-1 bg-slate-100 text-slate-500 py-6 rounded-[2rem] font-black uppercase text-xs">Abort</button>
+                    <button type="submit" class="flex-[2] bg-blue-600 text-white py-6 rounded-[2rem] font-black uppercase text-xs shadow-2xl active:scale-95 transition-all">Publish to Cloud</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Owner Floating Plus Button -->
+    <div id="owner-fab" class="owner-only fixed bottom-6 left-6 z-[60]">
+        <button onclick="toggleAdminModal(true)" class="bg-blue-600 text-white p-5 rounded-full shadow-2xl btn-pulse border-4 border-white active:scale-90 transition-transform">
+            <i data-lucide="plus" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Fixed WhatsApp Floating Button (Green) -->
+    <a id="global-wa" href="https://wa.me/917478037681" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-5 rounded-full shadow-2xl hover:scale-110 transition-transform z-[60] border-4 border-white flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-8 h-8 text-white"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-20 pb-12 px-6 mt-20">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 text-center md:text-left border-b border-slate-800 pb-12">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-6">
+                    <div class="bg-blue-600 p-1.5 rounded-lg shadow-lg shadow-blue-500/50"><i data-lucide="smartphone" class="w-5 h-5 text-white"></i></div>
+                    <span class="text-xl font-black tracking-tight text-white uppercase">Latest Collection</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Raghunathganj's leading destination for premium condition second-hand smartphones. Serving quality since 2026.</p>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition shadow-lg"><i data-lucide="facebook" class="w-5 h-5 text-white"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition shadow-lg"><i data-lucide="instagram" class="w-5 h-5 text-white"></i></a>
+                    <a href="mailto:mstrader7478@gmail.com" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-red-500 transition shadow-lg"><i data-lucide="mail" class="w-5 h-5 text-white"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-black mb-8 uppercase tracking-widest text-[10px] text-blue-500">Store Details</h5>
+                <ul class="space-y-4 text-sm text-slate-400 font-medium">
+                    <li class="flex items-center justify-center md:justify-start gap-3"><i data-lucide="phone" class="w-4 h-4 text-blue-500"></i> +91 7478037681</li>
+                    <li class="flex items-center justify-center md:justify-start gap-3"><i data-lucide="mail" class="w-4 h-4 text-blue-500"></i> mstrader7478@gmail.com</li>
+                    <li class="flex items
